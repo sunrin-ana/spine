@@ -2,6 +2,7 @@ package core
 
 import (
 	"context"
+	"io"
 	"mime/multipart"
 )
 
@@ -50,6 +51,7 @@ ControllerContext
 */
 type ControllerContext interface {
 	Get(key string) (any, bool)
+	BodyReader() io.ReadCloser
 }
 
 /*
@@ -71,6 +73,7 @@ type HttpRequestContext interface {
 
 	// body
 	Bind(out any) error
+	BodyReader() io.ReadCloser
 
 	// Multipart
 	MultipartForm() (*multipart.Form, error)
